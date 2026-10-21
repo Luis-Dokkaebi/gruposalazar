@@ -11,6 +11,7 @@ import { Footer } from "@/components/Footer";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { ProjectProvider } from "@/contexts/ProjectContext";
 import Dashboard from "./pages/Dashboard";
+import Inicio from "./pages/Inicio";
 import Aprobaciones from "./pages/Aprobaciones";
 import Estimaciones from "./pages/Estimaciones";
 import Conceptos from "./pages/Conceptos";
@@ -77,9 +78,19 @@ const AppRoutes = () => (
     <Route path="/auth" element={<Auth />} />
     <Route path="/invite" element={<AcceptInvitation />} />
     
-    {/* Protected routes with main layout */}
+    {/* Executive home (Centro de Control Ejecutivo) */}
     <Route
       path="/"
+      element={
+        <ProtectedRoute>
+          <Inicio />
+        </ProtectedRoute>
+      }
+    />
+
+    {/* Estimaciones system - protected routes with main layout */}
+    <Route
+      path="/dashboard"
       element={
         <ProtectedRoute>
           <MainLayout>

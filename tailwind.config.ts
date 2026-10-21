@@ -16,8 +16,18 @@ export default {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         display: ['Montserrat', 'system-ui', 'sans-serif'],
+        grotesk: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
       },
       colors: {
+        surface: "hsl(var(--surface))",
+        "bar-mid": "hsl(var(--bar-mid))",
+        "logo-surface": "hsl(var(--logo-surface))",
+        brand: {
+          mark: "hsl(var(--brand-mark))",
+          nidec: "hsl(var(--brand-nidec))",
+          eaton: "hsl(var(--brand-eaton))",
+          season: "hsl(var(--brand-season))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
