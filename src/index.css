@@ -141,8 +141,6 @@ All colors MUST be HSL.
     --brand-season: 220 30% 18%;
     --logo-surface: 0 0% 100%;
   }
-
-  }
 }
 
 @layer base {
