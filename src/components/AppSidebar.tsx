@@ -1,4 +1,4 @@
-import { LayoutDashboard, FileText, BookOpen, Building2, ShieldCheck, Map, HelpCircle } from "lucide-react";
+import { LayoutDashboard, FileText, BookOpen, Building2, ShieldCheck, Map, HelpCircle, Home } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import {
   Sidebar,
@@ -19,7 +19,8 @@ import { SupportHelpModal } from "@/components/SupportHelpModal";
 import { useEstimationStore } from "@/lib/estimationStore";
 
 const menuItems = [
-  { title: "Dashboard", url: "/", icon: LayoutDashboard },
+  { title: "Volver a Inicio", url: "/", icon: Home },
+  { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "Aprobaciones", url: "/aprobaciones", icon: FileText },
   { title: "Mis Estimaciones", url: "/estimaciones", icon: FileText },
   { title: "Catálogo de Conceptos", url: "/conceptos", icon: BookOpen },
