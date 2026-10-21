@@ -112,6 +112,37 @@ All colors MUST be HSL.
     --sidebar-border: 216 30% 20%;
     --sidebar-ring: 40 48% 56%;
   }
+
+  /* Executive home theme (Centro de Control Ejecutivo) - warm paper + ink */
+  .theme-ejecutivo {
+    --background: 45 14% 95%;
+    --foreground: 0 0% 7%;
+    --card: 42 12% 89%;
+    --card-foreground: 0 0% 7%;
+    --popover: 45 14% 97%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 0 0% 5%;
+    --primary-foreground: 45 14% 97%;
+    --secondary: 42 10% 87%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 42 8% 84%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 42 12% 88%;
+    --accent-foreground: 0 0% 7%;
+    --border: 42 8% 84%;
+    --input: 42 8% 84%;
+    --ring: 0 0% 7%;
+    --success: 152 60% 36%;
+    --surface: 45 14% 97%;
+    --bar-mid: 0 0% 55%;
+    --brand-mark: 48 100% 50%;
+    --brand-nidec: 145 85% 32%;
+    --brand-eaton: 213 90% 36%;
+    --brand-season: 220 30% 18%;
+    --logo-surface: 0 0% 100%;
+  }
+
+  }
 }
 
 @layer base {
