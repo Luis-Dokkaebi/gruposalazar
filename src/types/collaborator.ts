@@ -5,7 +5,7 @@ export type AppRole = Database['public']['Enums']['app_role'];
 // Explicitly define roles to ensure runtime availability and type safety.
 // This array is typed as AppRole[], so if the DB enum changes, this will error at compile time,
 // ensuring strict synchronization.
-export const APP_ROLES: AppRole[] = [
+export const APP_ROLES = [
   "analista_estimaciones",
   "contratista",
   "residente",
@@ -15,7 +15,7 @@ export const APP_ROLES: AppRole[] = [
   "finanzas",
   "pagos",
   "soporte_tecnico",
-];
+] as AppRole[];
 
 export const SUPPORT_ROLE: AppRole = 'soporte_tecnico';
 

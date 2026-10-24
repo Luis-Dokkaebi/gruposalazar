@@ -155,7 +155,7 @@ export function useProjectEstimations(projectId: string | null) {
     // Update the estimation
     const { error: updateError } = await supabase
       .from('estimations')
-      .update(updateData)
+      .update(updateData as any)
       .eq('id', estimationId);
 
     if (updateError) throw updateError;

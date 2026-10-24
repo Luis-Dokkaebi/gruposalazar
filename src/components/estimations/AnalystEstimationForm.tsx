@@ -66,24 +66,25 @@ export function AnalystEstimationForm({
 }: AnalystEstimationFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const pdf: any = (estimation as any).pdf_details ?? (estimation as any).pdfDetails;
   // Initial values from existing pdf_details or empty
   const defaultValues: Partial<FormData> = {
-    catalogo_conceptos: estimation.pdf_details?.contract_data?.catalogo_conceptos || "",
-    proyecto: estimation.pdf_details?.contract_data?.proyecto || "",
+    catalogo_conceptos: pdf?.contract_data?.catalogo_conceptos || "",
+    proyecto: pdf?.contract_data?.proyecto || "",
     proveedor: estimation.contractorName || "",
-    numero_contrato: estimation.pdf_details?.contract_data?.numero_contrato || "",
-    fecha_contrato: estimation.pdf_details?.contract_data?.fecha_contrato || new Date().toISOString().split('T')[0],
-    numero_pedido: estimation.pdf_details?.contract_data?.numero_pedido || "",
-    importe_pedido: Number(estimation.pdf_details?.contract_data?.importe_pedido) || 0,
-    tipo_moneda: estimation.pdf_details?.contract_data?.tipo_moneda || "MXN",
+    numero_contrato: pdf?.contract_data?.numero_contrato || "",
+    fecha_contrato: pdf?.contract_data?.fecha_contrato || new Date().toISOString().split('T')[0],
+    numero_pedido: pdf?.contract_data?.numero_pedido || "",
+    importe_pedido: Number(pdf?.contract_data?.importe_pedido) || 0,
+    tipo_moneda: pdf?.contract_data?.tipo_moneda || "MXN",
 
-    importe_contrato: Number(estimation.pdf_details?.advance_data?.importe_contrato) || 0,
-    importe_anticipo: Number(estimation.pdf_details?.advance_data?.importe_anticipo) || 0,
-    porcentaje_anticipo: Number(estimation.pdf_details?.advance_data?.porcentaje_anticipo) || 30,
-    anticipo_amortizado: Number(estimation.pdf_details?.advance_data?.anticipo_amortizado) || 0,
-    anticipo_por_amortizar: Number(estimation.pdf_details?.advance_data?.anticipo_por_amortizar) || 0,
+    importe_contrato: Number(pdf?.advance_data?.importe_contrato) || 0,
+    importe_anticipo: Number(pdf?.advance_data?.importe_anticipo) || 0,
+    porcentaje_anticipo: Number(pdf?.advance_data?.porcentaje_anticipo) || 30,
+    anticipo_amortizado: Number(pdf?.advance_data?.anticipo_amortizado) || 0,
+    anticipo_por_amortizar: Number(pdf?.advance_data?.anticipo_por_amortizar) || 0,
 
-    conceptos: estimation.pdf_details?.concepts || [
+    conceptos: pdf?.concepts || [
       { concepto: "", unidad: "", cantidad_contrato: 0, precio_unitario: 0 }
     ],
   };
@@ -110,7 +111,7 @@ export function AnalystEstimationForm({
     try {
       // Structure the data to save in pdf_details
       const pdfDetails = {
-        ...estimation.pdf_details, // Keep existing parsing info if any
+        ...pdf, // Keep existing parsing info if any
         contract_data: {
           catalogo_conceptos: data.catalogo_conceptos,
           proyecto: data.proyecto,
@@ -134,10 +135,9 @@ export function AnalystEstimationForm({
       const { error } = await supabase
         .from("estimations")
         .update({
-          pdf_details: pdfDetails,
-          status: "registered", // Move to Resident review
-          // We could also update 'contractor_name' or 'amount' if these fields are authoritative here
-        })
+          pdf_details: pdfDetails as any,
+          status: "registered" as any, // Move to Resident review
+        } as any)
         .eq("id", estimation.id);
 
       if (error) throw error;

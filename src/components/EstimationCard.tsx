@@ -23,6 +23,7 @@ const statusLabels: Record<Estimation['status'], { label: string; variant: 'defa
   factura_subida: { label: 'Factura Subida', variant: 'default' },
   validated_finanzas: { label: 'Validada - Finanzas', variant: 'success' },
   paid: { label: 'Pagado', variant: 'success' },
+  submitted_by_contractor: { label: 'Enviada por Contratista', variant: 'warning' },
 };
 
 export function EstimationCard({ estimation, onApprove, onReject, onClick, showActions }: EstimationCardProps) {

@@ -20,6 +20,13 @@ export default {
       },
       colors: {
         surface: "hsl(var(--surface))",
+        info: "hsl(var(--info))",
+        violet: "hsl(var(--violet))",
+        orange: "hsl(var(--orange))",
+        pink: "hsl(var(--pink))",
+        cyan: "hsl(var(--cyan))",
+        navy: "hsl(var(--navy))",
+        mint: { DEFAULT: "hsl(var(--mint))", foreground: "hsl(var(--mint-foreground))" },
         "bar-mid": "hsl(var(--bar-mid))",
         "logo-surface": "hsl(var(--logo-surface))",
         brand: {
