@@ -18,7 +18,7 @@ type Item = { title: string; icon: LucideIcon; to?: string; active?: boolean };
 
 const items: Item[] = [
   { title: "Panel central", icon: LayoutGrid, active: true },
-  { title: "Cotizaciones", icon: FileText },
+  { title: "Cotizaciones", icon: FileText, to: "/cotizaciones" },
   { title: "Estimaciones", icon: HardHat, to: "/dashboard" },
   { title: "Actividades", icon: TrendingUp },
   { title: "Proyectos", icon: Landmark },
@@ -27,9 +27,9 @@ const items: Item[] = [
   { title: "Juntas Holtmont", icon: ClipboardList },
   { title: "Juntas Interdisciplinaria", icon: TrendingUp },
   { title: "Pre Work Order", icon: ClipboardList },
-  { title: "Work Order", icon: Wrench },
+  { title: "Work Order", icon: Wrench, to: "/work-order" },
   { title: "Work Order Plus", icon: FileText },
-  { title: "Centro de Works orders", icon: ClipboardList },
+  { title: "Centro de Works orders", icon: ClipboardList, to: "/centro-work-orders" },
   { title: "Agentes Autoevolutivos de Precios Unitarios y Diseño", icon: CircleDot },
   { title: "Agentes Autoevolutivos de Compras · Papa Caliente", icon: Landmark },
   { title: "Agentes Autoevolutivos de Facturación", icon: FileText },

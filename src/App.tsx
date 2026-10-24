@@ -12,6 +12,9 @@ import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { ProjectProvider } from "@/contexts/ProjectContext";
 import Dashboard from "./pages/Dashboard";
 import Inicio from "./pages/Inicio";
+import Cotizaciones from "./pages/Cotizaciones";
+import WorkOrder from "./pages/WorkOrder";
+import CentroWorkOrders from "./pages/CentroWorkOrders";
 import Aprobaciones from "./pages/Aprobaciones";
 import Estimaciones from "./pages/Estimaciones";
 import Conceptos from "./pages/Conceptos";
@@ -87,6 +90,10 @@ const AppRoutes = () => (
         </ProtectedRoute>
       }
     />
+
+    <Route path="/cotizaciones" element={<ProtectedRoute><Cotizaciones /></ProtectedRoute>} />
+    <Route path="/work-order" element={<ProtectedRoute><WorkOrder /></ProtectedRoute>} />
+    <Route path="/centro-work-orders" element={<ProtectedRoute><CentroWorkOrders /></ProtectedRoute>} />
 
     {/* Estimaciones system - protected routes with main layout */}
     <Route
