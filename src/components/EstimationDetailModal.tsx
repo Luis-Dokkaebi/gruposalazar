@@ -303,6 +303,7 @@ export function EstimationDetailModal({ estimation, onClose, projectId, onRefres
       pagos: { label: "Confirmar Transferencia", canAct: estimation.status === "validated_finanzas" },
       contratista: { label: "", canAct: false },
       soporte_tecnico: { label: "", canAct: false },
+      analista_estimaciones: { label: "", canAct: false },
     };
 
     const action = actionMap[currentRole];
