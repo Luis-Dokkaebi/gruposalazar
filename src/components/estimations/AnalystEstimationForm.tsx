@@ -137,8 +137,7 @@ export function AnalystEstimationForm({
         .update({
           pdf_details: pdfDetails as any,
           status: "registered" as any, // Move to Resident review
-          // We could also update 'contractor_name' or 'amount' if these fields are authoritative here
-        })
+        } as any)
         .eq("id", estimation.id);
 
       if (error) throw error;
