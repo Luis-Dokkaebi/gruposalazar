@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { RoleSelector } from "@/components/RoleSelector";
@@ -75,7 +75,8 @@ function MainLayout({ children }: { children: React.ReactNode }) {
 const AppRoutes = () => (
   <Routes>
     {/* Public routes */}
-    <Route path="/auth" element={<Auth />} />
+    <Route path="/auth" element={<Navigate to="/" replace />} />
+    <Route path="/acceso-privado" element={<Auth />} />
     <Route path="/invite" element={<AcceptInvitation />} />
     
     {/* Executive home (Centro de Control Ejecutivo) */}

@@ -80,7 +80,7 @@ export default function AcceptInvitation() {
   const handleGoToAuth = () => {
     // Encode the returnTo URL properly to handle the nested query parameter
     const returnTo = encodeURIComponent(`/invite?token=${token}`);
-    navigate(`/auth?returnTo=${returnTo}`);
+    navigate(`/acceso-privado?returnTo=${returnTo}`);
   };
 
   const handleGoToDashboard = () => {
