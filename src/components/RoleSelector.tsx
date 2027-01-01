@@ -59,7 +59,7 @@ export function RoleSelector() {
       </div>
 
       {/* User menu */}
-      <DropdownMenu>
+      {user && <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" className="gap-2">
             <User className="h-4 w-4" />
@@ -84,7 +84,7 @@ export function RoleSelector() {
             Cerrar Sesión
           </DropdownMenuItem>
         </DropdownMenuContent>
-      </DropdownMenu>
+      </DropdownMenu>}
     </div>
   );
 }

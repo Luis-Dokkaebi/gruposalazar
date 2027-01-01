@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { RoleSelector } from "@/components/RoleSelector";
@@ -24,27 +24,24 @@ import AcceptInvitation from "./pages/AcceptInvitation";
 import SupportDashboard from "./pages/SupportDashboard";
 import { SupportRoute } from "./components/SupportRoute";
 import NotFound from "./pages/NotFound";
-import { Loader2 } from "lucide-react";
 
 const queryClient = new QueryClient();
 
-// Protected route wrapper
-function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { user, loading } = useAuth();
+// Presentation is public; real data and operations remain protected by Cloud permissions.
+function PresentationRoute({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
-      </div>
-    );
-  }
-
-  if (!user) {
-    return <Navigate to="/auth" replace />;
-  }
-
-  return <>{children}</>;
+  return (
+    <>
+      {!user && (
+        <div role="status" className="fixed bottom-4 right-4 z-50 max-w-sm rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground shadow-md">
+          <p className="font-semibold">Modo demostración</p>
+          <p className="text-xs text-muted-foreground">Entrada sin cuenta. Los datos y documentos reales permanecen privados.</p>
+        </div>
+      )}
+      {children}
+    </>
+  );
 }
 
 // Main layout with sidebar
@@ -85,65 +82,65 @@ const AppRoutes = () => (
     <Route
       path="/"
       element={
-        <ProtectedRoute>
+        <PresentationRoute>
           <Inicio />
-        </ProtectedRoute>
+        </PresentationRoute>
       }
     />
 
-    <Route path="/cotizaciones" element={<ProtectedRoute><Cotizaciones /></ProtectedRoute>} />
-    <Route path="/work-order" element={<ProtectedRoute><WorkOrder /></ProtectedRoute>} />
-    <Route path="/centro-work-orders" element={<ProtectedRoute><CentroWorkOrders /></ProtectedRoute>} />
+    <Route path="/cotizaciones" element={<PresentationRoute><Cotizaciones /></PresentationRoute>} />
+    <Route path="/work-order" element={<PresentationRoute><WorkOrder /></PresentationRoute>} />
+    <Route path="/centro-work-orders" element={<PresentationRoute><CentroWorkOrders /></PresentationRoute>} />
 
-    {/* Estimaciones system - protected routes with main layout */}
+    {/* Public presentation of estimations; private data still requires an account. */}
     <Route
       path="/dashboard"
       element={
-        <ProtectedRoute>
+        <PresentationRoute>
           <MainLayout>
             <Dashboard />
           </MainLayout>
-        </ProtectedRoute>
+        </PresentationRoute>
       }
     />
     <Route
       path="/aprobaciones"
       element={
-        <ProtectedRoute>
+        <PresentationRoute>
           <MainLayout>
             <Aprobaciones />
           </MainLayout>
-        </ProtectedRoute>
+        </PresentationRoute>
       }
     />
     <Route
       path="/estimaciones"
       element={
-        <ProtectedRoute>
+        <PresentationRoute>
           <MainLayout>
             <Estimaciones />
           </MainLayout>
-        </ProtectedRoute>
+        </PresentationRoute>
       }
     />
     <Route
       path="/conceptos"
       element={
-        <ProtectedRoute>
+        <PresentationRoute>
           <MainLayout>
             <Conceptos />
           </MainLayout>
-        </ProtectedRoute>
+        </PresentationRoute>
       }
     />
     <Route
       path="/centros-costos"
       element={
-        <ProtectedRoute>
+        <PresentationRoute>
           <MainLayout>
             <CentrosCostos />
           </MainLayout>
-        </ProtectedRoute>
+        </PresentationRoute>
       }
     />
 
